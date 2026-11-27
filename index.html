@@ -13,7 +13,7 @@
     <div class="header">
         <div class="avatar">🌸</div>
         <h1>Сонечка, привет! 💕</h1>
-        <p class="subtitle">Твоя личная платформа для подготовки к ЕГЭ. Всё получится!</p>
+        <p class="subtitle">Твоя личная платформа для подготовки к ЕГЭ. У тебя всё получится!</p>
         <div class="sparkles">✨ 🌸 ✨</div>
     </div>
 
@@ -21,24 +21,47 @@
         <a href="zadanie12.html" class="home-card">
             <div class="home-card-emoji">📈</div>
             <h2>Задание 12</h2>
-            <p>Производная, точки максимума и минимума, наибольшее и наименьшее значение функции.</p>
+            <p>Производная, экстремумы, наибольшее и наименьшее значение функции.</p>
+            <div class="home-progress">Твой прогресс: <span id="progress-12">0/0</span></div>
             <span class="home-card-btn">Перейти →</span>
         </a>
 
         <a href="zadanie3.html" class="home-card">
             <div class="home-card-emoji">📦</div>
             <h2>Задание 3</h2>
-            <p>Стереометрия: объёмы и площади поверхности призм, цилиндров, конусов и шаров.</p>
+            <p>Стереометрия: объёмы и площади поверхности, подобие фигур.</p>
+            <div class="home-progress">Твой прогресс: <span id="progress-3">0/0</span></div>
             <span class="home-card-btn">Перейти →</span>
         </a>
     </div>
 
     <div class="support-bubble" style="margin-top:30px;">
         <span class="heart">💖</span>
-        Сонечка, здесь будут появляться новые задания. Ты обязательно справишься со всем! Я в тебя верю.
+        Сонечка, я собрал для тебя лучшие материалы. Решай в своём темпе, ошибайся, пробуй снова. Я в тебя верю!
     </div>
 
 </div>
+
+<!-- Подключаем данные задач, чтобы главная страница знала их количество -->
+<script src="js/data12.js"></script>
+<script src="js/data3.js"></script>
 <script src="js/main.js"></script>
+<script>
+    // Подсчет прогресса для главной страницы
+    document.addEventListener('DOMContentLoaded', () => {
+        const solved12 = JSON.parse(localStorage.getItem('sonya_solved_12') || '[]');
+        const solved3 = JSON.parse(localStorage.getItem('sonya_solved_3') || '[]');
+        
+        // Получаем реальное количество задач из файлов data12.js и data3.js
+        const total12 = typeof tasks12 !== 'undefined' ? tasks12.length : 64;
+        const total3 = typeof tasks3 !== 'undefined' ? tasks3.length : 40;
+
+        const prog12Elem = document.getElementById('progress-12');
+        const prog3Elem = document.getElementById('progress-3');
+
+        if (prog12Elem) prog12Elem.textContent = `${solved12.length}/${total12}`;
+        if (prog3Elem) prog3Elem.textContent = `${solved3.length}/${total3}`;
+    });
+</script>
 </body>
 </html>

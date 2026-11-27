@@ -12,65 +12,104 @@
     <div class="header">
         <div class="avatar">📦</div>
         <h1>Задание 3 💕</h1>
-        <p class="subtitle">Стереометрия: объёмы и площади</p>
+        <p class="subtitle">Стереометрия без паники</p>
     </div>
 
     <div class="nav">
         <button data-section="theory" class="active">📖 Теория</button>
-        <button data-section="formulas">📐 Формулы</button>
+        <button data-section="table">📐 Формулы</button>
+        <button data-section="cards">🃏 Карточки</button>
         <button data-section="examples">📝 Примеры</button>
         <button data-section="practice">✏️ Практика</button>
     </div>
 
-    <!-- ТЕОРИЯ -->
     <div class="section active" id="section-theory">
-        <h2><span class="emoji-big">📖</span> Что такое задание 3?</h2>
-        <p>Сонечка, задание 3 — это стереометрия. Нужно найти объём, площадь поверхности, высоту или понять, во сколько раз изменится величина. Главное — помнить формулы и связь между телами.</p>
-        <div class="theory-card"><div class="label">💡 Главная связь</div><p>Конус втрое меньше цилиндра с тем же основанием и высотой. Пирамида втрое меньше призмы.</p></div>
-        <div class="support-bubble"><span class="heart">💖</span>Сонечка, ты разберёшься, я знаю!</div>
+        <h2>Главный секрет задания 3</h2>
+        <p>Сонечка, в 90% заданий 3-го номера даже не нужно считать точные объемы! Достаточно знать, как они меняются при изменении размеров.</p>
+        
+        <div class="theory-card">
+            <div class="label">📏 Правило подобия (Коэффициент K)</div>
+            <p>Если все линейные размеры фигуры (радиус, высоту, сторону) увеличить в <strong>K</strong> раз:</p>
+            <p>• Площадь поверхности увеличится в <strong>K²</strong> раз.<br>
+            • Объем увеличится в <strong>K³</strong> раз.</p>
+        </div>
+
+        <h3>Как это работает (пример)</h3>
+        <p>Если радиус шара увеличить в 2 раза (K=2):<br>
+        Площадь вырастет в 4 раза (2²).<br>
+        Объем вырастет в 8 раз (2³).</p>
+
+        <div class="theory-card" style="border-left-color: #f59e0b; background: #fffbeb;">
+            <div class="label" style="color: #b45309;">⚠️ Важные связки фигур</div>
+            <p>• Если цилиндр <strong>описан</strong> около шара, то высота цилиндра равна диаметру шара (h = 2R).<br>
+            • Если шар <strong>вписан</strong> в куб, то диаметр шара равен стороне куба (a = 2R).<br>
+            • Объем конуса ровно в 3 раза меньше цилиндра с таким же основанием и высотой.</p>
+        </div>
+
+        <h3>Жидкости в сосудах (переливание)</h3>
+        <p>Если в задаче просят перелить жидкость, помни: <strong>объем жидкости не меняется</strong>. Меняется только форма сосуда.</p>
+        <p>Если конус заполнен жидкостью не до конца (например, до половины высоты), то объем жидкости относится к полному объему как <strong>K³</strong>, где K — отношение высот.</p>
     </div>
 
-    <!-- ФОРМУЛЫ -->
-    <div class="section" id="section-formulas">
-        <h2><span class="emoji-big">📐</span> Основные формулы</h2>
+    <div class="section" id="section-table">
+        <h2>Шпаргалка с формулами</h2>
+        <p>Эти формулы нужно знать наизусть. Остальное выводится логически.</p>
         <div class="table-wrap">
             <table>
-                <thead><tr><th>Тело</th><th>Объём</th><th>Площадь поверхности</th></tr></thead>
+                <thead><tr><th>Фигура</th><th>Объём (V)</th><th>Площадь поверхности (S)</th></tr></thead>
                 <tbody>
                     <tr><td>Куб</td><td>a³</td><td>6a²</td></tr>
-                    <tr><td>Параллелепипед</td><td>abc</td><td>2(ab+bc+ac)</td></tr>
-                    <tr><td>Призма</td><td>S·h</td><td>2S + Sбок</td></tr>
-                    <tr><td>Пирамида</td><td>S·h/3</td><td>S + Sбок</td></tr>
-                    <tr><td>Цилиндр</td><td>πr²h</td><td>2πr² + 2πrh</td></tr>
-                    <tr><td>Конус</td><td>πr²h/3</td><td>πr² + πrl</td></tr>
-                    <tr><td>Шар</td><td>4πr³/3</td><td>4πr²</td></tr>
+                    <tr><td>Призма</td><td>S_осн · h</td><td>2S_осн + S_бок</td></tr>
+                    <tr><td>Пирамида</td><td>(1/3)S_осн · h</td><td>S_осн + S_бок</td></tr>
+                    <tr><td>Цилиндр</td><td>πR²h</td><td>2πR² + 2πRh</td></tr>
+                    <tr><td>Конус</td><td>(1/3)πR²h</td><td>πR² + πRl</td></tr>
+                    <tr><td>Шар</td><td>(4/3)πR³</td><td>4πR²</td></tr>
                 </tbody>
             </table>
         </div>
-        <div class="theory-card"><div class="label">Правило подобия</div><p>Если линейные размеры увеличить в k раз, площадь растёт в k² раз, объём — в k³ раз.</p></div>
     </div>
 
-    <!-- ПРИМЕРЫ -->
+    <div class="section" id="section-cards">
+        <h2>Карточки: угадай формулу!</h2>
+        <p>Нажми на карточку, чтобы проверить, помнишь ли ты формулу.</p>
+        
+        <div class="flashcard-grid">
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">V шара</div><div class="flashcard-back">(4/3)πR³</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">S шара</div><div class="flashcard-back">4πR²</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">V конуса</div><div class="flashcard-back">(1/3)πR²h</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">V цилиндра</div><div class="flashcard-back">πR²h</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">S цилиндра</div><div class="flashcard-back">2πR(R + h)</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">V куба</div><div class="flashcard-back">a³</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">S куба</div><div class="flashcard-back">6a²</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">V пирамиды</div><div class="flashcard-back">(1/3)S_осн·h</div></div></div>
+        </div>
+    </div>
+
     <div class="section" id="section-examples">
-        <h2><span class="emoji-big">📝</span> Разбор примеров</h2>
+        <h2>Разбор ключевых типов заданий</h2>
         <div id="examples-container"></div>
     </div>
 
-    <!-- ПРАКТИКА -->
     <div class="section" id="section-practice">
-        <h2><span class="emoji-big">✏️</span> Практика: 10 заданий</h2>
-        <p>Сонечка, решай по порядку. Всё получится!</p>
-
+        <h2>Твоя практика</h2>
+        
         <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar"></div></div>
-        <div class="progress-text" id="progress-text">Решено: 0 из 10</div>
+        <div class="progress-text" id="progress-text">Решено: 0 из 40</div>
+
+        <div class="filters" id="task-filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="volumes">Объёмы</button>
+            <button class="filter-btn" data-filter="areas">Площади</button>
+            <button class="filter-btn" data-filter="hard">Сложные (сферы)</button>
+        </div>
 
         <div class="nav-tasks" id="task-nav"></div>
         <div id="practice-container"></div>
 
         <div id="practice-final" class="final-screen" style="display:none;">
-            <div class="big-emoji">🎉💖🎉</div>
-            <h2>Сонечка, все 10 заданий решены!</h2>
-            <p>Ты справилась со стереометрией! Я тобой горжусь! 💕</p>
+            <div class="big-emoji">🏆</div>
+            <h2>Сонечка, ты справилась со стереометрией!</h2>
+            <p>Ты невероятная умница! Я горжусь тобой! 💕</p>
         </div>
 
         <div class="support-bubble" id="practice-support">
@@ -85,25 +124,31 @@
 <script src="js/main.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        initFlashcards();
+
         const examplesContainer = document.getElementById('examples-container');
-        tasks3.slice(0, 3).forEach((task, i) => {
+        // Берем 5 ключевых задач для примеров
+        const exampleTasks = tasks3.filter(t => [1, 2, 5, 6, 27].includes(t.id));
+        exampleTasks.forEach((task, i) => {
             const card = document.createElement('div');
             card.className = 'example-card';
             card.innerHTML = `
                 <div class="task-num">Пример ${i+1} · ${task.type}</div>
+                <div class="task-visual">${task.visual}</div>
                 <div class="task-text">${task.condition}</div>
                 <button class="solution-toggle" onclick="toggleSolution(this)">Показать решение</button>
                 <div class="solution-body">
                     <p>${task.solution}</p>
-                    <p class="answer">Ответ: ${task.answer}</p>
-                    <p><em>Источник: банк ФИПИ.</em></p>
+                    <p class="answer" style="font-weight:bold; color:#be185d;">Ответ: ${task.answer}</p>
                 </div>
             `;
             examplesContainer.appendChild(card);
         });
 
         let currentTaskIndex = 0;
-        const solved = new Set();
+        let currentFilter = 'all';
+        let solvedSet = new Set(JSON.parse(localStorage.getItem('sonya_solved_3') || '[]'));
+        
         const practiceContainer = document.getElementById('practice-container');
         const taskNav = document.getElementById('task-nav');
         const progressBar = document.getElementById('progress-bar');
@@ -111,45 +156,63 @@
         const finalScreen = document.getElementById('practice-final');
         const supportText = document.getElementById('practice-support-text');
 
-        const goodMessages = ['Сонечка, правильно! Ты умница! 💖','Супер! Всё верно! 🎉','Молодец! Я тобой горжусь! 🌟'];
-        const badMessages = ['Почти! Попробуй ещё раз, ты справишься! 💪','Не страшно, ошибаться нормально. Попробуй снова! 🌸','Сонечка, ты можешь лучше! Попробуй ещё разок. 💕'];
+        function getFilteredTasks() {
+            if (currentFilter === 'all') return tasks3;
+            return tasks3.filter(t => t.category === currentFilter);
+        }
 
         function updateProgress() {
-            const percent = (solved.size / tasks3.length) * 100;
+            const percent = (solvedSet.size / tasks3.length) * 100;
             progressBar.style.width = percent + '%';
-            progressText.textContent = `Решено: ${solved.size} из ${tasks3.length}`;
-            if (solved.size === tasks3.length) {
+            progressText.textContent = `Решено: ${solvedSet.size} из ${tasks3.length}`;
+            if (solvedSet.size === tasks3.length) {
                 finalScreen.style.display = 'block';
-                supportText.textContent = 'Сонечка, ты решила всё! Ты невероятная умница! 💖✨';
-                finalScreen.scrollIntoView({ behavior: 'smooth' });
+                supportText.textContent = 'Сонечка, ты решила всё! Я так тобой горжусь! 💖✨';
             }
         }
 
         function renderTaskNav() {
             taskNav.innerHTML = '';
-            tasks3.forEach((task, i) => {
+            const filtered = getFilteredTasks();
+            filtered.forEach((task, i) => {
                 const btn = document.createElement('button');
                 btn.textContent = i + 1;
-                if (i === currentTaskIndex) btn.classList.add('active');
-                if (solved.has(task.id)) btn.classList.add('solved');
-                btn.onclick = () => { currentTaskIndex = i; renderPractice(); renderTaskNav(); };
+                if (task.id === getFilteredTasks()[currentTaskIndex]?.id) btn.classList.add('active');
+                if (solvedSet.has(task.id)) btn.classList.add('solved');
+                btn.onclick = () => { 
+                    currentTaskIndex = i; 
+                    renderPractice(); 
+                    renderTaskNav(); 
+                };
                 taskNav.appendChild(btn);
             });
         }
 
         function renderPractice() {
-            const task = tasks3[currentTaskIndex];
-            const isSolved = solved.has(task.id);
+            const filtered = getFilteredTasks();
+            if (filtered.length === 0) {
+                practiceContainer.innerHTML = '<p>В этой категории пока нет заданий.</p>';
+                return;
+            }
+            if (currentTaskIndex >= filtered.length) currentTaskIndex = 0;
+            
+            const task = filtered[currentTaskIndex];
+            const isSolved = solvedSet.has(task.id);
+            
             practiceContainer.innerHTML = `
                 <div class="practice-card">
                     <div class="task-num">Задание ${currentTaskIndex + 1} · ${task.type}</div>
+                    <div class="task-visual">${task.visual}</div>
                     <div class="task-text">${task.condition}</div>
+                    <div>
+                        <button class="btn-hint" onclick="toggleHint(this)">💡 Подсказка</button>
+                        <div class="hint-body">${task.hint}</div>
+                    </div>
                     <div class="input-row">
                         <input type="text" id="answer-input" placeholder="Твой ответ..." value="${isSolved ? task.answer : ''}" ${isSolved ? 'disabled' : ''}>
                         <button class="btn-check" id="check-btn" ${isSolved ? 'disabled' : ''}>${isSolved ? 'Решено ✓' : 'Проверить'}</button>
                     </div>
                     <div class="practice-feedback" id="practice-feedback">${isSolved ? '✅ Уже решено! Молодец!' : ''}</div>
-                    <div class="retry-hint" id="retry-hint"></div>
                 </div>
             `;
 
@@ -164,43 +227,64 @@
         function checkAnswer(task) {
             const input = document.getElementById('answer-input');
             const feedback = document.getElementById('practice-feedback');
-            const retryHint = document.getElementById('retry-hint');
             const userAnswer = input.value.trim().replace(',', '.');
 
             if (userAnswer === '') {
-                feedback.textContent = 'Сонечка, напиши ответ! 😊';
-                feedback.className = 'practice-feedback bad';
+                feedback.textContent = 'Напиши ответ! 😊';
+                feedback.style.color = '#dc2626';
                 return;
             }
 
             if (userAnswer === task.answer) {
-                solved.add(task.id);
-                input.classList.add('correct-input');
+                solvedSet.add(task.id);
+                localStorage.setItem('sonya_solved_3', JSON.stringify([...solvedSet]));
+                
+                input.style.borderColor = '#10b981';
+                input.style.background = '#f0fdf4';
                 input.disabled = true;
                 document.getElementById('check-btn').disabled = true;
                 document.getElementById('check-btn').textContent = 'Решено ✓';
-                feedback.textContent = goodMessages[Math.floor(Math.random() * goodMessages.length)];
-                feedback.className = 'practice-feedback good';
-                retryHint.textContent = '';
+                
+                feedback.textContent = 'Сонечка, правильно! Ты умница! 💖';
+                feedback.style.color = '#059669';
+                feedback.style.fontWeight = 'bold';
+                
+                fireConfetti();
                 updateProgress();
                 renderTaskNav();
                 supportText.textContent = 'Сонечка, ты справилась! Я так тобой горжусь! 💖';
+                
                 setTimeout(() => {
-                    if (currentTaskIndex < tasks3.length - 1) {
+                    const filtered = getFilteredTasks();
+                    if (currentTaskIndex < filtered.length - 1) {
                         currentTaskIndex++;
                         renderPractice();
                         renderTaskNav();
                     }
-                }, 1000);
+                }, 2000);
             } else {
-                input.classList.add('wrong-input');
-                feedback.textContent = badMessages[Math.floor(Math.random() * badMessages.length)];
-                feedback.className = 'practice-feedback bad';
-                retryHint.textContent = 'Подсказка: вспомни формулу или правило подобия.';
-                supportText.textContent = 'Сонечка, не расстраивайся! Попробуй ещё раз, я в тебя верю! 💕';
-                setTimeout(() => input.classList.remove('wrong-input'), 600);
+                input.style.borderColor = '#ef4444';
+                input.style.background = '#fef2f2';
+                feedback.textContent = 'Почти! Попробуй ещё раз, ты справишься! 💪';
+                feedback.style.color = '#dc2626';
+                
+                setTimeout(() => {
+                    input.style.borderColor = '#f9a8d4';
+                    input.style.background = 'white';
+                }, 1000);
             }
         }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                currentTaskIndex = 0;
+                renderPractice();
+                renderTaskNav();
+            });
+        });
 
         renderTaskNav();
         renderPractice();

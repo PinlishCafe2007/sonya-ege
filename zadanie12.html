@@ -17,27 +17,40 @@
 
     <div class="nav">
         <button data-section="theory" class="active">📖 Теория</button>
-        <button data-section="derivatives">📐 Производные</button>
+        <button data-section="table">📐 Таблица и правила</button>
+        <button data-section="cards">🃏 Карточки</button>
         <button data-section="examples">📝 Примеры</button>
         <button data-section="practice">✏️ Практика</button>
     </div>
 
-    <!-- ТЕОРИЯ -->
     <div class="section active" id="section-theory">
-        <h2><span class="emoji-big">📖</span> Что такое 12 задание?</h2>
-        <p>Сонечка, 12 задание — это задача на применение производной. Нужно найти <strong>точку максимума/минимума</strong> или <strong>наибольшее/наименьшее значение</strong> функции. Главное — не путать: точка — это x, значение — это y.</p>
-        <div class="theory-card"><div class="label">🔑 Алгоритм</div><p>1. ОДЗ. 2. Производная. 3. Приравнять к нулю. 4. Знаки производной. 5. Ответ (x или y).</p></div>
-        <div class="support-bubble"><span class="heart">💖</span>Сонечка, ты уже разобралась с теорией — я тобой горжусь!</div>
+        <h2>Что такое производная и зачем она нужна?</h2>
+        <p>Сонечка, представь, что ты едешь на машине. Пройденный путь — это функция <strong>y(x)</strong>. А твоя скорость на спидометре в конкретный момент времени — это и есть <strong>производная y′(x)</strong>.</p>
+        <div class="theory-card">
+            <div class="label">🔑 Геометрический смысл</div>
+            <p>Производная показывает, насколько круто идет график функции. Если производная положительная (y′ > 0) — функция растет. Если отрицательная (y′ < 0) — функция убывает. В точках, где график достигает вершины или впадины, производная равна нулю.</p>
+        </div>
+        <h3>Точки максимума и минимума (экстремумы)</h3>
+        <p>В момент, когда машина перестает разгоняться и начинает тормозить, её скорость равна нулю. В математике это называется <strong>критической точкой</strong>.</p>
+        <div class="theory-card" style="border-left-color: #f59e0b; background: #fffbeb;">
+            <div class="label" style="color: #b45309;">⚠️ Главная ловушка ЕГЭ!</div>
+            <p>Если в задаче просят найти <strong>«точку максимума»</strong> — в ответе пишем <strong>X</strong>. Если просят найти <strong>«наибольшее значение»</strong> — в ответе пишем <strong>Y</strong>. Не путай их!</p>
+        </div>
+        <h3>Алгоритм поиска точек экстремума</h3>
+        <p>1. Найди область определения (ОДЗ).<br>2. Найди производную f′(x).<br>3. Приравняй производную к нулю и найди критические точки.<br>4. Отметь точки на числовой прямой и расставь знаки производной.<br>5. Если знак меняется с «+» на «−» — это <strong>точка максимума</strong>. Если с «−» на «+» — <strong>точка минимума</strong>.</p>
+        <h3>Алгоритм поиска наибольшего/наименьшего значения на отрезке [a; b]</h3>
+        <p>1. Найди производную f′(x).<br>2. Приравняй к нулю и найди критические точки.<br>3. Отбрось те точки, которые не попадают в отрезок [a; b].<br>4. Подставь оставшиеся точки и <strong>концы отрезка (a и b)</strong> в исходную функцию y.<br>5. Выбери самое большое или самое маленькое значение.</p>
     </div>
 
-    <!-- ПРОИЗВОДНЫЕ -->
-    <div class="section" id="section-derivatives">
-        <h2><span class="emoji-big">📐</span> Таблица производных</h2>
+    <div class="section" id="section-table">
+        <h2>Полная таблица производных</h2>
         <div class="table-wrap">
             <table>
-                <thead><tr><th>f(x)</th><th>f′(x)</th></tr></thead>
+                <thead><tr><th>Функция f(x)</th><th>Производная f′(x)</th></tr></thead>
                 <tbody>
-                    <tr><td>C</td><td>0</td></tr>
+                    <tr><td>C (константа)</td><td>0</td></tr>
+                    <tr><td>x</td><td>1</td></tr>
+                    <tr><td>x²</td><td>2x</td></tr>
                     <tr><td>xⁿ</td><td>n·xⁿ⁻¹</td></tr>
                     <tr><td>√x</td><td>1/(2√x)</td></tr>
                     <tr><td>1/x</td><td>−1/x²</td></tr>
@@ -47,41 +60,56 @@
                     <tr><td>sin x</td><td>cos x</td></tr>
                     <tr><td>cos x</td><td>−sin x</td></tr>
                     <tr><td>tg x</td><td>1/cos²x</td></tr>
-                    <tr><td>ctg x</td><td>−1/sin²x</td></tr>
                 </tbody>
             </table>
         </div>
-        <div class="theory-card"><div class="label">Произведение</div><p>(f·g)′ = f′·g + f·g′</p></div>
-        <div class="theory-card"><div class="label">Частное</div><p>(f/g)′ = (f′·g − f·g′)/g²</p></div>
+        <h3>Правила дифференцирования</h3>
+        <div class="theory-card"><div class="label">Произведение</div><p>(u · v)′ = u′·v + u·v′</p></div>
+        <div class="theory-card"><div class="label">Частное</div><p>(u / v)′ = (u′·v − u·v′) / v²</p></div>
+        <div class="theory-card"><div class="label">Сложная функция</div><p>y = f(g(x)) ⇒ y′ = f′(g(x)) · g′(x). Например, (e^(2x))′ = e^(2x) · 2.</p></div>
     </div>
 
-    <!-- ПРИМЕРЫ -->
+    <div class="section" id="section-cards">
+        <h2>Карточки: угадай производную!</h2>
+        <p>Проверь, как ты запомнила таблицу. Нажимай на карточки, чтобы перевернуть их и увидеть ответ.</p>
+        <div class="flashcard-grid">
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">xⁿ</div><div class="flashcard-back">n·xⁿ⁻¹</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">√x</div><div class="flashcard-back">1/(2√x)</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">1/x</div><div class="flashcard-back">−1/x²</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">eˣ</div><div class="flashcard-back">eˣ</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">ln x</div><div class="flashcard-back">1/x</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">sin x</div><div class="flashcard-back">cos x</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">cos x</div><div class="flashcard-back">−sin x</div></div></div>
+            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">tg x</div><div class="flashcard-back">1/cos²x</div></div></div>
+        </div>
+    </div>
+
     <div class="section" id="section-examples">
-        <h2><span class="emoji-big">📝</span> Разбор примеров</h2>
+        <h2>Разбор ключевых типов заданий</h2>
         <div id="examples-container"></div>
     </div>
 
-    <!-- ПРАКТИКА -->
     <div class="section" id="section-practice">
-        <h2><span class="emoji-big">✏️</span> Практика: 10 заданий</h2>
-        <p>Сонечка, решай по порядку. Если ошибёшься — не страшно, попробуй ещё раз!</p>
-
+        <h2>Твоя практика</h2>
+        <p>Выбери тему или решай всё подряд. Если застрянешь — жми на подсказку!</p>
         <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar"></div></div>
-        <div class="progress-text" id="progress-text">Решено: 0 из 10</div>
-
+        <div class="progress-text" id="progress-text">Решено: 0 из 64</div>
+        <div class="filters" id="task-filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="extrema">Точки макс/мин</button>
+            <button class="filter-btn" data-filter="maxmin">Наиб/наим значение</button>
+            <button class="filter-btn" data-filter="hard">Логарифмы и сложные</button>
+        </div>
         <div class="nav-tasks" id="task-nav"></div>
-
         <div id="practice-container"></div>
-
         <div id="practice-final" class="final-screen" style="display:none;">
-            <div class="big-emoji">🎉💖🎉</div>
-            <h2>Сонечка, все 10 заданий решены!</h2>
+            <div class="big-emoji">🏆</div>
+            <h2>Сонечка, все задания решены!</h2>
             <p>Ты невероятная умница! Производная теперь точно тебе по плечу. Я горжусь тобой! 💕</p>
         </div>
-
         <div class="support-bubble" id="practice-support">
             <span class="heart">💪</span>
-            <span id="practice-support-text">Сонечка, не спеши. Ошибаться — нормально. Главное — пробовать снова!</span>
+            <span id="practice-support-text">Сонечка, не спеши. Если ошибаешься — попробуй ещё раз, у тебя всё получится!</span>
         </div>
     </div>
 
@@ -90,28 +118,32 @@
 <script src="js/data12.js"></script>
 <script src="js/main.js"></script>
 <script>
-    // Рендер примеров и практики для задания 12
     document.addEventListener('DOMContentLoaded', () => {
+        initFlashcards();
+
         const examplesContainer = document.getElementById('examples-container');
-        tasks12.slice(0, 3).forEach((task, i) => {
+        // Берем ровно 5 первых задач, которые мы подготовили как примеры
+        const exampleTasks = tasks12.filter(t => [1, 4, 5, 42, 52].includes(t.id));
+        exampleTasks.forEach((task, i) => {
             const card = document.createElement('div');
             card.className = 'example-card';
             card.innerHTML = `
                 <div class="task-num">Пример ${i+1} · ${task.type}</div>
+                <div class="task-visual">${task.visual}</div>
                 <div class="task-text">${task.condition}</div>
                 <button class="solution-toggle" onclick="toggleSolution(this)">Показать решение</button>
                 <div class="solution-body">
                     <p>${task.solution}</p>
-                    <p class="answer">Ответ: ${task.answer}</p>
-                    <p><em>Источник: банк ФИПИ.</em></p>
+                    <p class="answer" style="font-weight:bold; color:#be185d;">Ответ: ${task.answer}</p>
                 </div>
             `;
             examplesContainer.appendChild(card);
         });
 
-        // Практика
         let currentTaskIndex = 0;
-        const solved = new Set();
+        let currentFilter = 'all';
+        let solvedSet = new Set(JSON.parse(localStorage.getItem('sonya_solved_12') || '[]'));
+        
         const practiceContainer = document.getElementById('practice-container');
         const taskNav = document.getElementById('task-nav');
         const progressBar = document.getElementById('progress-bar');
@@ -119,45 +151,59 @@
         const finalScreen = document.getElementById('practice-final');
         const supportText = document.getElementById('practice-support-text');
 
-        const goodMessages = ['Сонечка, правильно! Ты умница! 💖','Супер! Всё верно! 🎉','Молодец! Я тобой горжусь! 🌟'];
-        const badMessages = ['Почти! Попробуй ещё раз, ты справишься! 💪','Не страшно, ошибаться нормально. Попробуй снова! 🌸','Сонечка, ты можешь лучше! Попробуй ещё разок. 💕'];
+        function getFilteredTasks() {
+            if (currentFilter === 'all') return tasks12;
+            return tasks12.filter(t => t.category === currentFilter);
+        }
 
         function updateProgress() {
-            const percent = (solved.size / tasks12.length) * 100;
+            const percent = (solvedSet.size / tasks12.length) * 100;
             progressBar.style.width = percent + '%';
-            progressText.textContent = `Решено: ${solved.size} из ${tasks12.length}`;
-            if (solved.size === tasks12.length) {
+            progressText.textContent = `Решено: ${solvedSet.size} из ${tasks12.length}`;
+            if (solvedSet.size === tasks12.length) {
                 finalScreen.style.display = 'block';
-                supportText.textContent = 'Сонечка, ты решила всё! Ты невероятная умница! 💖✨';
-                finalScreen.scrollIntoView({ behavior: 'smooth' });
+                supportText.textContent = 'Сонечка, ты решила всё! Я так тобой горжусь! 💖✨';
             }
         }
 
         function renderTaskNav() {
             taskNav.innerHTML = '';
-            tasks12.forEach((task, i) => {
+            const filtered = getFilteredTasks();
+            filtered.forEach((task, i) => {
                 const btn = document.createElement('button');
                 btn.textContent = i + 1;
-                if (i === currentTaskIndex) btn.classList.add('active');
-                if (solved.has(task.id)) btn.classList.add('solved');
+                if (task.id === getFilteredTasks()[currentTaskIndex]?.id) btn.classList.add('active');
+                if (solvedSet.has(task.id)) btn.classList.add('solved');
                 btn.onclick = () => { currentTaskIndex = i; renderPractice(); renderTaskNav(); };
                 taskNav.appendChild(btn);
             });
         }
 
         function renderPractice() {
-            const task = tasks12[currentTaskIndex];
-            const isSolved = solved.has(task.id);
+            const filtered = getFilteredTasks();
+            if (filtered.length === 0) {
+                practiceContainer.innerHTML = '<p>В этой категории пока нет заданий.</p>';
+                return;
+            }
+            if (currentTaskIndex >= filtered.length) currentTaskIndex = 0;
+            
+            const task = filtered[currentTaskIndex];
+            const isSolved = solvedSet.has(task.id);
+            
             practiceContainer.innerHTML = `
                 <div class="practice-card">
                     <div class="task-num">Задание ${currentTaskIndex + 1} · ${task.type}</div>
+                    <div class="task-visual">${task.visual}</div>
                     <div class="task-text">${task.condition}</div>
+                    <div>
+                        <button class="btn-hint" onclick="toggleHint(this)">💡 Подсказка</button>
+                        <div class="hint-body">${task.hint}</div>
+                    </div>
                     <div class="input-row">
                         <input type="text" id="answer-input" placeholder="Твой ответ..." value="${isSolved ? task.answer : ''}" ${isSolved ? 'disabled' : ''}>
                         <button class="btn-check" id="check-btn" ${isSolved ? 'disabled' : ''}>${isSolved ? 'Решено ✓' : 'Проверить'}</button>
                     </div>
                     <div class="practice-feedback" id="practice-feedback">${isSolved ? '✅ Уже решено! Молодец!' : ''}</div>
-                    <div class="retry-hint" id="retry-hint"></div>
                 </div>
             `;
 
@@ -172,43 +218,64 @@
         function checkAnswer(task) {
             const input = document.getElementById('answer-input');
             const feedback = document.getElementById('practice-feedback');
-            const retryHint = document.getElementById('retry-hint');
             const userAnswer = input.value.trim().replace(',', '.');
 
             if (userAnswer === '') {
-                feedback.textContent = 'Сонечка, напиши ответ! 😊';
-                feedback.className = 'practice-feedback bad';
+                feedback.textContent = 'Напиши ответ! 😊';
+                feedback.style.color = '#dc2626';
                 return;
             }
 
             if (userAnswer === task.answer) {
-                solved.add(task.id);
-                input.classList.add('correct-input');
+                solvedSet.add(task.id);
+                localStorage.setItem('sonya_solved_12', JSON.stringify([...solvedSet]));
+                
+                input.style.borderColor = '#10b981';
+                input.style.background = '#f0fdf4';
                 input.disabled = true;
                 document.getElementById('check-btn').disabled = true;
                 document.getElementById('check-btn').textContent = 'Решено ✓';
-                feedback.textContent = goodMessages[Math.floor(Math.random() * goodMessages.length)];
-                feedback.className = 'practice-feedback good';
-                retryHint.textContent = '';
+                
+                feedback.textContent = 'Сонечка, правильно! Ты умница! 💖';
+                feedback.style.color = '#059669';
+                feedback.style.fontWeight = 'bold';
+                
+                fireConfetti();
                 updateProgress();
                 renderTaskNav();
                 supportText.textContent = 'Сонечка, ты справилась! Я так тобой горжусь! 💖';
+                
                 setTimeout(() => {
-                    if (currentTaskIndex < tasks12.length - 1) {
+                    const filtered = getFilteredTasks();
+                    if (currentTaskIndex < filtered.length - 1) {
                         currentTaskIndex++;
                         renderPractice();
                         renderTaskNav();
                     }
-                }, 1000);
+                }, 2000);
             } else {
-                input.classList.add('wrong-input');
-                feedback.textContent = badMessages[Math.floor(Math.random() * badMessages.length)];
-                feedback.className = 'practice-feedback bad';
-                retryHint.textContent = 'Подсказка: перечитай решение похожего примера и попробуй снова.';
-                supportText.textContent = 'Сонечка, не расстраивайся! Попробуй ещё раз, я в тебя верю! 💕';
-                setTimeout(() => input.classList.remove('wrong-input'), 600);
+                input.style.borderColor = '#ef4444';
+                input.style.background = '#fef2f2';
+                feedback.textContent = 'Почти! Попробуй ещё раз, ты справишься! 💪';
+                feedback.style.color = '#dc2626';
+                
+                setTimeout(() => {
+                    input.style.borderColor = '#f9a8d4';
+                    input.style.background = 'white';
+                }, 1000);
             }
         }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                currentTaskIndex = 0;
+                renderPractice();
+                renderTaskNav();
+            });
+        });
 
         renderTaskNav();
         renderPractice();
