@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 12 — Сонечка, всё получится! ✨</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+
+    <div class="header">
+        <div class="avatar">📈</div>
+        <h1>Задание 12 💕</h1>
+        <p class="subtitle">Производная и исследование функций</p>
+    </div>
+
+    <div class="nav">
+        <button data-section="theory" class="active">📖 Теория</button>
+        <button data-section="derivatives">📐 Производные</button>
+        <button data-section="examples">📝 Примеры</button>
+        <button data-section="practice">✏️ Практика</button>
+    </div>
+
+    <!-- ТЕОРИЯ -->
+    <div class="section active" id="section-theory">
+        <h2><span class="emoji-big">📖</span> Что такое 12 задание?</h2>
+        <p>Сонечка, 12 задание — это задача на применение производной. Нужно найти <strong>точку максимума/минимума</strong> или <strong>наибольшее/наименьшее значение</strong> функции. Главное — не путать: точка — это x, значение — это y.</p>
+        <div class="theory-card"><div class="label">🔑 Алгоритм</div><p>1. ОДЗ. 2. Производная. 3. Приравнять к нулю. 4. Знаки производной. 5. Ответ (x или y).</p></div>
+        <div class="support-bubble"><span class="heart">💖</span>Сонечка, ты уже разобралась с теорией — я тобой горжусь!</div>
+    </div>
+
+    <!-- ПРОИЗВОДНЫЕ -->
+    <div class="section" id="section-derivatives">
+        <h2><span class="emoji-big">📐</span> Таблица производных</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>f(x)</th><th>f′(x)</th></tr></thead>
+                <tbody>
+                    <tr><td>C</td><td>0</td></tr>
+                    <tr><td>xⁿ</td><td>n·xⁿ⁻¹</td></tr>
+                    <tr><td>√x</td><td>1/(2√x)</td></tr>
+                    <tr><td>1/x</td><td>−1/x²</td></tr>
+                    <tr><td>eˣ</td><td>eˣ</td></tr>
+                    <tr><td>aˣ</td><td>aˣ·ln a</td></tr>
+                    <tr><td>ln x</td><td>1/x</td></tr>
+                    <tr><td>sin x</td><td>cos x</td></tr>
+                    <tr><td>cos x</td><td>−sin x</td></tr>
+                    <tr><td>tg x</td><td>1/cos²x</td></tr>
+                    <tr><td>ctg x</td><td>−1/sin²x</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="theory-card"><div class="label">Произведение</div><p>(f·g)′ = f′·g + f·g′</p></div>
+        <div class="theory-card"><div class="label">Частное</div><p>(f/g)′ = (f′·g − f·g′)/g²</p></div>
+    </div>
+
+    <!-- ПРИМЕРЫ -->
+    <div class="section" id="section-examples">
+        <h2><span class="emoji-big">📝</span> Разбор примеров</h2>
+        <div id="examples-container"></div>
+    </div>
+
+    <!-- ПРАКТИКА -->
+    <div class="section" id="section-practice">
+        <h2><span class="emoji-big">✏️</span> Практика: 10 заданий</h2>
+        <p>Сонечка, решай по порядку. Если ошибёшься — не страшно, попробуй ещё раз!</p>
+
+        <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+        <div class="progress-text" id="progress-text">Решено: 0 из 10</div>
+
+        <div class="nav-tasks" id="task-nav"></div>
+
+        <div id="practice-container"></div>
+
+        <div id="practice-final" class="final-screen" style="display:none;">
+            <div class="big-emoji">🎉💖🎉</div>
+            <h2>Сонечка, все 10 заданий решены!</h2>
+            <p>Ты невероятная умница! Производная теперь точно тебе по плечу. Я горжусь тобой! 💕</p>
+        </div>
+
+        <div class="support-bubble" id="practice-support">
+            <span class="heart">💪</span>
+            <span id="practice-support-text">Сонечка, не спеши. Ошибаться — нормально. Главное — пробовать снова!</span>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/data12.js"></script>
+<script src="js/main.js"></script>
+<script>
+    // Рендер примеров и практики для задания 12
+    document.addEventListener('DOMContentLoaded', () => {
+        const examplesContainer = document.getElementById('examples-container');
+        tasks12.slice(0, 3).forEach((task, i) => {
+            const card = document.createElement('div');
+            card.className = 'example-card';
+            card.innerHTML = `
+                <div class="task-num">Пример ${i+1} · ${task.type}</div>
+                <div class="task-text">${task.condition}</div>
+                <button class="solution-toggle" onclick="toggleSolution(this)">Показать решение</button>
+                <div class="solution-body">
+                    <p>${task.solution}</p>
+                    <p class="answer">Ответ: ${task.answer}</p>
+                    <p><em>Источник: банк ФИПИ.</em></p>
+                </div>
+            `;
+            examplesContainer.appendChild(card);
+        });
+
+        // Практика
+        let currentTaskIndex = 0;
+        const solved = new Set();
+        const practiceContainer = document.getElementById('practice-container');
+        const taskNav = document.getElementById('task-nav');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const finalScreen = document.getElementById('practice-final');
+        const supportText = document.getElementById('practice-support-text');
+
+        const goodMessages = ['Сонечка, правильно! Ты умница! 💖','Супер! Всё верно! 🎉','Молодец! Я тобой горжусь! 🌟'];
+        const badMessages = ['Почти! Попробуй ещё раз, ты справишься! 💪','Не страшно, ошибаться нормально. Попробуй снова! 🌸','Сонечка, ты можешь лучше! Попробуй ещё разок. 💕'];
+
+        function updateProgress() {
+            const percent = (solved.size / tasks12.length) * 100;
+            progressBar.style.width = percent + '%';
+            progressText.textContent = `Решено: ${solved.size} из ${tasks12.length}`;
+            if (solved.size === tasks12.length) {
+                finalScreen.style.display = 'block';
+                supportText.textContent = 'Сонечка, ты решила всё! Ты невероятная умница! 💖✨';
+                finalScreen.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function renderTaskNav() {
+            taskNav.innerHTML = '';
+            tasks12.forEach((task, i) => {
+                const btn = document.createElement('button');
+                btn.textContent = i + 1;
+                if (i === currentTaskIndex) btn.classList.add('active');
+                if (solved.has(task.id)) btn.classList.add('solved');
+                btn.onclick = () => { currentTaskIndex = i; renderPractice(); renderTaskNav(); };
+                taskNav.appendChild(btn);
+            });
+        }
+
+        function renderPractice() {
+            const task = tasks12[currentTaskIndex];
+            const isSolved = solved.has(task.id);
+            practiceContainer.innerHTML = `
+                <div class="practice-card">
+                    <div class="task-num">Задание ${currentTaskIndex + 1} · ${task.type}</div>
+                    <div class="task-text">${task.condition}</div>
+                    <div class="input-row">
+                        <input type="text" id="answer-input" placeholder="Твой ответ..." value="${isSolved ? task.answer : ''}" ${isSolved ? 'disabled' : ''}>
+                        <button class="btn-check" id="check-btn" ${isSolved ? 'disabled' : ''}>${isSolved ? 'Решено ✓' : 'Проверить'}</button>
+                    </div>
+                    <div class="practice-feedback" id="practice-feedback">${isSolved ? '✅ Уже решено! Молодец!' : ''}</div>
+                    <div class="retry-hint" id="retry-hint"></div>
+                </div>
+            `;
+
+            if (!isSolved) {
+                document.getElementById('check-btn').onclick = () => checkAnswer(task);
+                document.getElementById('answer-input').addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') checkAnswer(task);
+                });
+            }
+        }
+
+        function checkAnswer(task) {
+            const input = document.getElementById('answer-input');
+            const feedback = document.getElementById('practice-feedback');
+            const retryHint = document.getElementById('retry-hint');
+            const userAnswer = input.value.trim().replace(',', '.');
+
+            if (userAnswer === '') {
+                feedback.textContent = 'Сонечка, напиши ответ! 😊';
+                feedback.className = 'practice-feedback bad';
+                return;
+            }
+
+            if (userAnswer === task.answer) {
+                solved.add(task.id);
+                input.classList.add('correct-input');
+                input.disabled = true;
+                document.getElementById('check-btn').disabled = true;
+                document.getElementById('check-btn').textContent = 'Решено ✓';
+                feedback.textContent = goodMessages[Math.floor(Math.random() * goodMessages.length)];
+                feedback.className = 'practice-feedback good';
+                retryHint.textContent = '';
+                updateProgress();
+                renderTaskNav();
+                supportText.textContent = 'Сонечка, ты справилась! Я так тобой горжусь! 💖';
+                setTimeout(() => {
+                    if (currentTaskIndex < tasks12.length - 1) {
+                        currentTaskIndex++;
+                        renderPractice();
+                        renderTaskNav();
+                    }
+                }, 1000);
+            } else {
+                input.classList.add('wrong-input');
+                feedback.textContent = badMessages[Math.floor(Math.random() * badMessages.length)];
+                feedback.className = 'practice-feedback bad';
+                retryHint.textContent = 'Подсказка: перечитай решение похожего примера и попробуй снова.';
+                supportText.textContent = 'Сонечка, не расстраивайся! Попробуй ещё раз, я в тебя верю! 💕';
+                setTimeout(() => input.classList.remove('wrong-input'), 600);
+            }
+        }
+
+        renderTaskNav();
+        renderPractice();
+        updateProgress();
+    });
+</script>
+</body>
+</html>
