@@ -18,60 +18,116 @@
     <div class="nav">
         <button data-section="theory" class="active">📖 Теория</button>
         <button data-section="table">📐 Таблица и правила</button>
+        <button data-section="lifehacks">💡 Лайфхаки</button>
         <button data-section="cards">🃏 Карточки</button>
         <button data-section="examples">📝 Примеры</button>
         <button data-section="practice">✏️ Практика</button>
     </div>
 
+    <!-- ТЕОРИЯ -->
     <div class="section active" id="section-theory">
-        <h2>Что такое производная и зачем она нужна?</h2>
-        <p>Сонечка, представь, что ты едешь на машине. Пройденный путь — это функция <strong>y(x)</strong>. А твоя скорость на спидометре в конкретный момент времени — это и есть <strong>производная y′(x)</strong>.</p>
+        <h2>Полный гид по 12 заданию</h2>
+        <p>Сонечка, производная — это твой главный инструмент. Она показывает, как быстро меняется функция (как скорость у машины). Если производная положительна — функция растет, если отрицательна — падает.</p>
+        
         <div class="theory-card">
-            <div class="label">🔑 Геометрический смысл</div>
-            <p>Производная показывает, насколько круто идет график функции. Если производная положительная (y′ > 0) — функция растет. Если отрицательная (y′ < 0) — функция убывает. В точках, где график достигает вершины или впадины, производная равна нулю.</p>
+            <div class="label">1. Как искать точки максимума и минимума?</div>
+            <p><strong>Точка максимума</strong> — это «горка» графика. <strong>Точка минимума</strong> — это «впадина». В этих точках график перестает расти или падать, поэтому его производная равна нулю (или не существует).</p>
         </div>
-        <h3>Точки максимума и минимума (экстремумы)</h3>
-        <p>В момент, когда машина перестает разгоняться и начинает тормозить, её скорость равна нулю. В математике это называется <strong>критической точкой</strong>.</p>
+
+        <div class="theory-card">
+            <div class="label">2. Алгоритм поиска точек экстремума (макс/мин)</div>
+            <p>1. Найди производную f′(x).<br>
+            2. Приравняй её к нулю: f′(x) = 0. Найди корни (критические точки).<br>
+            3. Нарисуй ось x и отметь корни.<br>
+            4. Подставь любое число из каждого промежутка в производную, чтобы узнать её знак.<br>
+            5. Если знак меняется с «+» на «−» — это <strong>максимум</strong>. Если с «−» на «+» — <strong>минимум</strong>.</p>
+        </div>
+
+        <div class="theory-card">
+            <div class="label">3. Алгоритм поиска наибольшего/наименьшего значения на отрезке</div>
+            <p>1. Найди производную f′(x).<br>
+            2. Приравняй к нулю, найди корни.<br>
+            3. Выбери только те корни, которые лежат <strong>внутри</strong> отрезка [a; b].<br>
+            4. Подставь эти корни в исходную функцию y.<br>
+            5. Обязательно подставь концы отрезка (a и b) в исходную функцию y.<br>
+            6. Выбери самое большое или самое маленькое значение из полученных.</p>
+        </div>
+
         <div class="theory-card" style="border-left-color: #f59e0b; background: #fffbeb;">
-            <div class="label" style="color: #b45309;">⚠️ Главная ловушка ЕГЭ!</div>
-            <p>Если в задаче просят найти <strong>«точку максимума»</strong> — в ответе пишем <strong>X</strong>. Если просят найти <strong>«наибольшее значение»</strong> — в ответе пишем <strong>Y</strong>. Не путай их!</p>
+            <div class="label" style="color: #b45309;">⚠️ ОДЗ (Область допустимых значений)</div>
+            <p>Если в функции есть логарифм <strong>ln(x)</strong> — то x > 0. Если есть логарифм <strong>ln(x + 5)</strong> — то x + 5 > 0, значит x > −5. Если есть корень <strong>√x</strong> — то x ≥ 0. Всегда проверяй, попадают ли найденные корни в ОДЗ!</p>
         </div>
-        <h3>Алгоритм поиска точек экстремума</h3>
-        <p>1. Найди область определения (ОДЗ).<br>2. Найди производную f′(x).<br>3. Приравняй производную к нулю и найди критические точки.<br>4. Отметь точки на числовой прямой и расставь знаки производной.<br>5. Если знак меняется с «+» на «−» — это <strong>точка максимума</strong>. Если с «−» на «+» — <strong>точка минимума</strong>.</p>
-        <h3>Алгоритм поиска наибольшего/наименьшего значения на отрезке [a; b]</h3>
-        <p>1. Найди производную f′(x).<br>2. Приравняй к нулю и найди критические точки.<br>3. Отбрось те точки, которые не попадают в отрезок [a; b].<br>4. Подставь оставшиеся точки и <strong>концы отрезка (a и b)</strong> в исходную функцию y.<br>5. Выбери самое большое или самое маленькое значение.</p>
     </div>
 
+    <!-- ТАБЛИЦА И ПРАВИЛА -->
     <div class="section" id="section-table">
-        <h2>Полная таблица производных</h2>
+        <h2>Таблица производных</h2>
+        <p>Эту таблицу нужно знать наизусть.</p>
         <div class="table-wrap">
             <table>
                 <thead><tr><th>Функция f(x)</th><th>Производная f′(x)</th></tr></thead>
                 <tbody>
-                    <tr><td>C (константа)</td><td>0</td></tr>
+                    <tr><td>C (любое число)</td><td>0</td></tr>
                     <tr><td>x</td><td>1</td></tr>
                     <tr><td>x²</td><td>2x</td></tr>
                     <tr><td>xⁿ</td><td>n·xⁿ⁻¹</td></tr>
-                    <tr><td>√x</td><td>1/(2√x)</td></tr>
-                    <tr><td>1/x</td><td>−1/x²</td></tr>
+                    <tr><td>√x (x^1/2)</td><td>1/(2√x)</td></tr>
+                    <tr><td>x^(3/2)</td><td>1,5√x</td></tr>
+                    <tr><td>1/x (x⁻¹)</td><td>−1/x²</td></tr>
                     <tr><td>eˣ</td><td>eˣ</td></tr>
-                    <tr><td>aˣ</td><td>aˣ·ln a</td></tr>
                     <tr><td>ln x</td><td>1/x</td></tr>
                     <tr><td>sin x</td><td>cos x</td></tr>
                     <tr><td>cos x</td><td>−sin x</td></tr>
-                    <tr><td>tg x</td><td>1/cos²x</td></tr>
                 </tbody>
             </table>
         </div>
         <h3>Правила дифференцирования</h3>
-        <div class="theory-card"><div class="label">Произведение</div><p>(u · v)′ = u′·v + u·v′</p></div>
-        <div class="theory-card"><div class="label">Частное</div><p>(u / v)′ = (u′·v − u·v′) / v²</p></div>
-        <div class="theory-card"><div class="label">Сложная функция</div><p>y = f(g(x)) ⇒ y′ = f′(g(x)) · g′(x). Например, (e^(2x))′ = e^(2x) · 2.</p></div>
+        <div class="theory-card"><div class="label">Сумма / разность</div><p>(f ± g)′ = f′ ± g′</p></div>
+        <div class="theory-card"><div class="label">Множитель</div><p>(C · f)′ = C · f′ (число просто выносим)</p></div>
+        <div class="theory-card"><div class="label">Произведение</div><p>(f · g)′ = f′·g + f·g′</p></div>
+        <div class="theory-card"><div class="label">Сложная функция (например, e^(3-x))</div><p>Сначала берем производную внешней функции (e^u), потом умножаем на производную внутренней (u′). Пример: (e^(3-x))′ = e^(3-x) · (3-x)′ = e^(3-x) · (−1) = −e^(3-x).</p></div>
     </div>
 
+    <!-- ЛАЙФХАКИ -->
+    <div class="section" id="section-lifehacks">
+        <h2>💡 Лайфхаки для 12 задания</h2>
+        <p>Сонечка, это маленькие хитрости, которые помогут тебе решать быстрее и не попадаться в ловушки.</p>
+
+        <div class="lifehack-card">
+            <div class="lifehack-title">Лайфхак 1: Всегда проверяй, что просят найти</div>
+            <p>«Точка максимума/минимума» → отвечаем <strong>X</strong>. «Наибольшее/наименьшее значение» → отвечаем <strong>Y</strong>. Это самая частая ошибка на экзамене!</p>
+        </div>
+
+        <div class="lifehack-card">
+            <div class="lifehack-title">Лайфхак 2: Экспонента (e^x) всегда положительна</div>
+            <p>Если у тебя уравнение вида e^(x+2) · (x − 4) = 0. e^(x+2) никогда не равно нулю! Поэтому мы просто отбрасываем его и решаем x − 4 = 0. Это экономит время.</p>
+        </div>
+
+        <div class="lifehack-card">
+            <div class="lifehack-title">Лайфхак 3: Степени и корни</div>
+            <p>Если видишь x√x, перепиши это как x^(3/2). Тогда производная считается легко по формуле: 1,5 · x^(1/2), то есть 1,5√x.</p>
+        </div>
+
+        <div class="lifehack-card">
+            <div class="lifehack-title">Лайфхак 4: Логарифмы и ОДЗ</div>
+            <p>Увидел ln(x − 7) — сразу пиши x > 7. Часто производная дает два корня, но один из них меньше 7. Мы его просто отбрасываем, даже не проверяя знаки!</p>
+        </div>
+
+        <div class="lifehack-card">
+            <div class="lifehack-title">Лайфхак 5: Не забудь концы отрезка!</div>
+            <p>В задачах на «наибольшее/наименьшее значение на отрезке» половина ответов находится именно на концах отрезка [a; b]. Всегда подставляй их в исходную функцию!</p>
+        </div>
+        
+        <div class="lifehack-card">
+            <div class="lifehack-title">Лайфхак 6: Тригонометрия</div>
+            <p>Если производная получилась вида y′ = 10 − 12sin(x). Вспомни, что sin(x) от −1 до 1. Тогда 12sin(x) от −12 до 12. Значит y′ всегда больше нуля! Функция возрастает, и максимум будет на правом конце отрезка.</p>
+        </div>
+    </div>
+
+    <!-- КАРТОЧКИ -->
     <div class="section" id="section-cards">
         <h2>Карточки: угадай производную!</h2>
-        <p>Проверь, как ты запомнила таблицу. Нажимай на карточки, чтобы перевернуть их и увидеть ответ.</p>
+        <p>Проверь, как ты запомнила таблицу. Нажимай на карточки, чтобы перевернуть их.</p>
         <div class="flashcard-grid">
             <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">xⁿ</div><div class="flashcard-back">n·xⁿ⁻¹</div></div></div>
             <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">√x</div><div class="flashcard-back">1/(2√x)</div></div></div>
@@ -80,15 +136,16 @@
             <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">ln x</div><div class="flashcard-back">1/x</div></div></div>
             <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">sin x</div><div class="flashcard-back">cos x</div></div></div>
             <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">cos x</div><div class="flashcard-back">−sin x</div></div></div>
-            <div class="flashcard"><div class="flashcard-inner"><div class="flashcard-front">tg x</div><div class="flashcard-back">1/cos²x</div></div></div>
         </div>
     </div>
 
+    <!-- ПРИМЕРЫ -->
     <div class="section" id="section-examples">
         <h2>Разбор ключевых типов заданий</h2>
         <div id="examples-container"></div>
     </div>
 
+    <!-- ПРАКТИКА -->
     <div class="section" id="section-practice">
         <h2>Твоя практика</h2>
         <p>Выбери тему или решай всё подряд. Если застрянешь — жми на подсказку!</p>
@@ -98,7 +155,7 @@
             <button class="filter-btn active" data-filter="all">Все</button>
             <button class="filter-btn" data-filter="extrema">Точки макс/мин</button>
             <button class="filter-btn" data-filter="maxmin">Наиб/наим значение</button>
-            <button class="filter-btn" data-filter="hard">Логарифмы и сложные</button>
+            <button class="filter-btn" data-filter="hard">Логарифмы и экспоненты</button>
         </div>
         <div class="nav-tasks" id="task-nav"></div>
         <div id="practice-container"></div>
@@ -122,7 +179,6 @@
         initFlashcards();
 
         const examplesContainer = document.getElementById('examples-container');
-        // Берем ровно 5 первых задач, которые мы подготовили как примеры
         const exampleTasks = tasks12.filter(t => [1, 4, 5, 42, 52].includes(t.id));
         exampleTasks.forEach((task, i) => {
             const card = document.createElement('div');
